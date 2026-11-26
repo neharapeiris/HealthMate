@@ -26,7 +26,7 @@ export const getHealthRecords = (): HealthRecord[] => {
     ORDER BY date DESC, id DESC
   `);
 
-  return result.rows as HealthRecord[];
+  return result.rows as unknown as HealthRecord[];
 };
 
 export const getHealthRecordById = (
@@ -45,12 +45,16 @@ export const getHealthRecordById = (
     return null;
   }
 
-  return result.rows[0] as HealthRecord;
+  return result.rows[0] as unknown as HealthRecord;
 };
 
 export const updateHealthRecord = async (
   record: HealthRecord,
 ): Promise<void> => {
+  if (record.id === undefined) {
+    throw new Error('Cannot update a health record without an ID.');
+  }
+
   await db.execute(
     `
       UPDATE health_records

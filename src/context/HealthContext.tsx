@@ -13,6 +13,7 @@ import {
   updateHealthRecord,
 } from '../services/HealthRecordService';
 import {initialiseDatabase} from '../database/database';
+import {seedDummyRecords} from '../database/SeedDatabase';
 
 interface HealthContextType {
   records: HealthRecord[];
@@ -52,14 +53,22 @@ export const HealthProvider = ({
   };
 
   useEffect(() => {
-    try {
-      initialiseDatabase();
-      refreshRecords();
-    } catch (error) {
-      console.error('Database setup failed:', error);
-    } finally {
-      setLoading(false);
-    }
+    const initialise = async () => {
+      try {
+        initialiseDatabase();
+        await seedDummyRecords();
+        refreshRecords();
+      } catch (error) {
+        console.error(
+          'Database setup failed:',
+          error,
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    initialise();
   }, []);
 
   const addRecord = async (
