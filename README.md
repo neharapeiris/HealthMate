@@ -112,7 +112,7 @@ The dashboard provides a quick overview of the user's current-day health activit
 - Progress towards daily targets
 - Recent health records
 
-![HealthMate Dashboard](screenshots/dashboard.png)
+<img src="screenshots/dashboard.png" alt="HealthMate Dashboard" width="300"/>
 
 ### Health Records
 
@@ -124,7 +124,7 @@ The Health Records screen allows users to:
 - Delete records
 - Add new records
 
-![HealthMate Health Records](screenshots/health-records.png)
+<img src="screenshots/health-records.png" alt="HealthMate Health Records" width="300"/>
 
 ### Add / Edit Record
 
@@ -137,9 +137,9 @@ The Add/Edit screen allows users to enter:
 
 The same screen is reused for both creating and editing records.
 
-![HealthMate Add Record](screenshots/add-record.png)
+<img src="screenshots/add-record.png" alt="HealthMate Add Record" width="300"/>
 
-![HealthMate Edit Record](screenshots/edit-record.png)
+<img src="screenshots/edit-record.png" alt="HealthMate Edit Record" width="300"/>
 
 ## Installation
 
