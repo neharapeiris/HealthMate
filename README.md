@@ -1,97 +1,220 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# HealthMate – Personal Health & Wellness Tracker
 
-# Getting Started
+HealthMate is a cross-platform mobile application developed using React Native and TypeScript. It allows users to record, manage, search, and review their daily health activities, including steps walked, calories burned, and water intake.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+- View today's health activity summary
+- Add daily health records
+- View previous health records
+- Edit existing records
+- Delete health records
+- Search records by date
+- Form validation and error handling
+- Local SQLite database storage
+- Persistent data across application restarts
+- Preloaded dummy health records for initial testing
+- Responsive mobile user interface
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Technology Stack
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+| Technology | Purpose |
+|---|---|
+| React Native 0.88 | Cross-platform mobile application development |
+| TypeScript | Type-safe application development |
+| React Navigation | Screen navigation |
+| React Context API | Application state management |
+| @op-engineering/op-sqlite | Local SQLite database integration |
+| Android Studio | Android development and testing |
+| Android Emulator | Mobile application testing |
+| Git | Version control |
 
-```sh
-# Using npm
-npm start
+## Application Architecture
 
-# OR using Yarn
-yarn start
+HealthMate follows a feature-oriented architecture with an MVVM-inspired separation of responsibilities.
+
+The main application data flow is:
+
+```text
+UI Screens
+    ↓
+React Context API
+    ↓
+Health Record Service
+    ↓
+SQLite Database
+    ↓
+health_records table
 ```
 
-## Step 2: Build and run your app
+### Main Layers
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+```text
+src/
+├── components/        # Reusable UI components
+├── screens/           # Application screens
+├── theme/             # Colours, spacing and typography
+├── database/          # Database setup and seed data
+├── models/            # TypeScript data models
+├── services/          # Database and business operations
+├── context/           # Global application state
+├── hooks/             # Reusable state-management hooks
+└── navigation/        # Application navigation
 ```
 
-### iOS
+## Database
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+HealthMate uses a local SQLite database named `HealthMate.db`.
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+The main table is:
 
-```sh
-bundle install
+```text
+health_records
 ```
 
-Then, and every time you update your native dependencies, run:
+| Field | Type | Description |
+|---|---|---|
+| id | INTEGER | Primary key |
+| date | TEXT | Health record date |
+| steps | INTEGER | Number of steps walked |
+| calories | INTEGER | Calories burned |
+| water | INTEGER | Water intake in millilitres |
 
-```sh
-bundle exec pod install
+The application supports complete CRUD operations:
+
+- **Create** – Add a health record
+- **Read** – Retrieve saved health records
+- **Update** – Edit an existing record
+- **Delete** – Remove a health record
+
+## Validation
+
+The application validates health record input before saving.
+
+Validation includes:
+
+- Required field validation
+- Numeric value validation
+- Integer validation
+- Negative value prevention
+- Future date prevention
+- Maximum value validation
+- Safe integer validation
+
+## Screens
+### Dashboard
+
+The dashboard provides a quick overview of the user's current-day health activity, including:
+
+- Steps
+- Calories
+- Water intake
+- Progress towards daily targets
+- Recent health records
+
+![HealthMate Dashboard](screenshots/dashboard.png)
+
+### Health Records
+
+The Health Records screen allows users to:
+
+- View saved records
+- Search records by date
+- Edit records
+- Delete records
+- Add new records
+
+![HealthMate Health Records](screenshots/health-records.png)
+
+### Add / Edit Record
+
+The Add/Edit screen allows users to enter:
+
+- Date
+- Steps
+- Calories burned
+- Water intake
+
+The same screen is reused for both creating and editing records.
+
+![HealthMate Add Record](screenshots/add-record.png)
+
+![HealthMate Edit Record](screenshots/edit-record.png)
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/neharapeiris/HealthMate.git
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+Navigate into the project:
 
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
+```bash
+cd HealthMate
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+Install dependencies:
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+```bash
+npm install
+```
 
-## Step 3: Modify your app
+Start Metro:
 
-Now that you have successfully run the app, let's make changes!
+```bash
+npx react-native start
+```
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+Run the Android application:
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+```bash
+npx react-native run-android
+```
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+## Release APK
 
-## Congratulations! :tada:
+The final release APK is available through the coursework submission Google Drive link.
 
-You've successfully run and modified your React Native App. :partying_face:
+[Download HealthMate Release APK](https://drive.google.com/file/d/11IHSXr2iQsI232g8i_PDJXFlj2YDugOj/view?usp=sharing)
 
-### Now what?
+## Testing
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+The application was manually tested on an Android Pixel 7 emulator using the release APK.
 
-# Troubleshooting
+The following functionality was verified:
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+- Adding valid health records
+- Required field validation
+- Invalid and negative value validation
+- Future date validation
+- Maximum value validation
+- Editing existing records
+- Deleting records
+- Searching records by date
+- Dashboard summary updates
+- Data persistence after application restart
 
-# Learn More
+## Version Control
 
-To learn more about React Native, take a look at the following resources:
+Git was used throughout development to track source-code changes and maintain the project history.
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+The complete public source-code repository is available at:
+
+[HealthMate GitHub Repository](https://github.com/neharapeiris/HealthMate)
+
+
+## Author
+
+**Nehara Peiris**
+
+Developed as part of the CI6330 Mobile Application Development coursework.
+
+**Application:** HealthMate – Personal Health & Wellness Tracker
+
+**Platform:** Android
+
+**Framework:** React Native
+
+**Language:** TypeScript
